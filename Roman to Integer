@@ -33,10 +33,18 @@ Given a roman numeral, convert it to an integer.
 
 function convertToInteger(romanNumeral){
   // define each symbol
-
+ const map = {
+      'I': 1,
+      'V': 5,
+      'X': 10,
+      'L': 50,
+      'C': 100,
+      'D': 500,
+      'M': 1000
+    }
 
   // split the roman numeral into individual characters
-    console.log(romanNumeral.split(''))
+    //console.log(romanNumeral.split(''))
 
 
   // add or subtract the value of each character
