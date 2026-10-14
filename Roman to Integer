@@ -31,7 +31,7 @@ Given a roman numeral, convert it to an integer.
 // CXI -> 111
 // CD -> 400
 
-function convertToInteger(romanNumeral){
+function convertToInteger(num){
   // define each symbol
  const map = {
       'I': 1,
@@ -43,15 +43,25 @@ function convertToInteger(romanNumeral){
       'M': 1000
     }
 
-  // split the roman numeral into individual characters
-    //console.log(romanNumeral.split(''))
+  // put result into a variable
+  let result = 0
 
+  // iterate through each letter in roman numeral
+  for(let i = 0; i < num.length; i++){
+    const curr = map[num[i]]
+    const next = map[num[i + 1]] || 0
 
-  // add or subtract the value of each character
+    // add or subtract the value of each character
 
+    if(curr < next){
+      result -= curr
+    }else{
+      result += curr
+    }
+  }
 
   // return that single value
-
+  return result
 }
 
 convertToInteger(('VIII'), '8')
